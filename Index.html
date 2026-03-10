@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruits Paradise | Official Boutique by Natasya</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --capy-brown: #8d6e63;
+            --soft-cream: #fdfaf5;
+            --accent: #d4a373;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--soft-cream);
+            color: #2d2d2d;
+            scroll-behavior: smooth;
+        }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        
+        .hero-bg {
+            background: radial-gradient(circle at top right, #faedcd 0%, #fdfaf5 100%);
+        }
+
+        .glass-nav {
+            background: rgba(253, 250, 245, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(141, 110, 99, 0.1);
+        }
+
+        .logo-frame {
+            border: 2px solid white;
+            box-shadow: 0 8px 20px rgba(141, 110, 99, 0.15);
+            object-fit: cover;
+        }
+
+        .hover-lift {
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .hover-lift:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px -12px rgba(141, 110, 99, 0.2);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .animate-float { animation: float 5s ease-in-out infinite; }
+
+        .sidebar-cart {
+            transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        .cart-hidden { transform: translateX(100%); }
+
+        .testi-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px solid rgba(141, 110, 99, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .testi-card:hover {
+            border-color: var(--accent);
+            transform: scale(1.02);
+        }
+
+        .banner-overlay {
+            background: linear-gradient(to right, rgba(0,0,0,0.7), transparent);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Sidebar Shopping Cart -->
+    <div id="cartSidebar" class="fixed right-0 top-0 h-full w-full max-w-md bg-white z-[100] shadow-2xl sidebar-cart cart-hidden flex flex-col">
+        <div class="p-8 border-b border-gray-50 flex justify-between items-center bg-[#8d6e63] text-white">
+            <div>
+                <h3 class="font-serif text-2xl italic">Keranjang Pesanan</h3>
+                <p class="text-[10px] uppercase tracking-widest opacity-70">Pilihan Terbaik Anda</p>
+            </div>
+            <button onclick="toggleCart()" class="text-3xl hover:opacity-50 transition">&times;</button>
+        </div>
+        <div id="cartContent" class="flex-grow overflow-y-auto p-8 space-y-6">
+            <!-- Isi keranjang akan dirender di sini -->
+        </div>
+        <div class="p-8 bg-gray-50 border-t">
+            <div class="flex justify-between items-end mb-6">
+                <span class="text-xs font-bold uppercase tracking-widest text-gray-400">Estimasi Total</span>
+                <span id="totalDisplay" class="text-3xl font-serif font-bold text-[#8d6e63]">Rp 0</span>
+            </div>
+            <button onclick="checkout()" class="w-full bg-[#8d6e63] hover:bg-[#6d4c41] text-white py-5 rounded-2xl font-bold text-lg shadow-xl transition-all flex items-center justify-center gap-3">
+                <i class="fab fa-whatsapp text-2xl"></i>
+                Kirim ke WhatsApp Natasya
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-[80] glass-nav">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <img src="https://simangu.smksalirsyad-hgl.sch.id/apimangu/uploads/siswa/232410034/1773108055_47bfe487.jpeg" 
+                     alt="Fruits Paradise Logo" 
+                     class="w-12 h-12 rounded-xl logo-frame">
+                <div>
+                    <span class="text-lg font-extrabold tracking-tighter text-gray-900 block leading-none">FRUITS PARADISE</span>
+                    <span class="text-[9px] tracking-[0.3em] font-bold text-[#d4a373] uppercase">By Natasya Novita</span>
+                </div>
+            </div>
+            
+            <div class="hidden lg:flex gap-10 text-[10px] font-bold uppercase tracking-widest text-gray-500">
+                <a href="#home" class="hover:text-[#8d6e63] transition">Beranda</a>
+                <a href="#promo" class="hover:text-[#8d6e63] transition">Promo</a>
+                <a href="#koleksi" class="hover:text-[#8d6e63] transition">Koleksi</a>
+                <a href="#testimoni" class="hover:text-[#8d6e63] transition">Testimoni</a>
+            </div>
+
+            <button onclick="toggleCart()" class="relative p-3 bg-white rounded-xl shadow-sm hover:bg-gray-50 transition border border-gray-100">
+                <i class="fas fa-shopping-basket text-gray-700"></i>
+                <span id="badge" class="absolute -top-1 -right-1 bg-[#d4a373] text-white text-[9px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center pt-20 relative">
+        <div class="container mx-auto px-6 flex flex-col lg:flex-row items-center relative z-10">
+            <div class="lg:w-1/2 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/60 border border-[#d4a373]/30 text-[#8d6e63] text-[10px] font-bold uppercase tracking-[0.3em] mb-8">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Open Selection
+                </div>
+                <h1 class="text-5xl lg:text-7xl font-serif mb-8 leading-tight text-gray-900">
+                    Kualitas <span class="italic text-[#8d6e63]">Premium</span> <br> Dari Alam Langsung
+                </h1>
+                <p class="text-lg text-gray-600 mb-10 max-w-lg leading-relaxed">
+                    Kami menghadirkan buah-buahan butik pilihan yang dikurasi dengan penuh ketenangan. Segar, manis, dan hanya yang terbaik untuk Anda.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-5 justify-center lg:justify-start">
+                    <a href="#koleksi" class="bg-[#8d6e63] text-white px-10 py-5 rounded-2xl text-sm font-bold shadow-2xl hover:bg-[#6d4c41] transition-all transform hover:-translate-y-1 text-center">
+                        Eksplorasi Produk
+                    </a>
+                    <a href="https://instagram.com/Natasyanvtaa" target="_blank" class="bg-white px-10 py-5 rounded-2xl text-sm font-bold border border-gray-200 hover:bg-gray-50 transition-all flex items-center justify-center gap-3">
+                        <i class="fab fa-instagram text-xl text-pink-500"></i>
+                        @Natasyanvtaa
+                    </a>
+                </div>
+            </div>
+            
+            <div class="lg:w-1/2 mt-20 lg:mt-0 flex justify-center">
+                <div class="relative w-80 h-80 md:w-[500px] md:h-[500px] flex items-center justify-center">
+                    <div class="w-full h-full bg-white/40 rounded-[4rem] absolute animate-float" style="animation-delay: -1s;"></div>
+                    <img src="https://simangu.smksalirsyad-hgl.sch.id/apimangu/uploads/siswa/232410034/1773108055_47bfe487.jpeg" 
+                         alt="Mascot" 
+                         class="w-64 h-64 md:w-[350px] md:h-[350px] rounded-[3rem] shadow-2xl z-10 animate-float border-[10px] border-white object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW: Promo Banner Section -->
+    <section id="promo" class="py-12 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="relative w-full h-[300px] md:h-[450px] rounded-[3rem] overflow-hidden shadow-2xl group">
+                <!-- Background Image Banner -->
+                <img src="https://simangu.smksalirsyad-hgl.sch.id/apimangu/uploads/siswa/232410034/1773113343_2720368f.jpeg" 
+                     alt="Banner Promo Fruits Paradise" 
+                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                
+                <!-- Content Overlay -->
+                <div class="absolute inset-0 banner-overlay flex items-center px-8 md:px-20">
+                    <div class="max-w-2xl text-white">
+                        <span class="inline-block px-4 py-1 bg-[#d4a373] text-[10px] font-bold uppercase tracking-widest rounded-full mb-6">Penawaran Spesial</span>
+                        <h2 class="text-4xl md:text-6xl font-serif font-bold mb-4">Kesegaran Alami <br> <span class="italic text-[#faedcd]">Setiap Hari</span></h2>
+                        <p class="text-sm md:text-lg text-gray-200 mb-8 opacity-90">Nikmati diskon eksklusif dan buah pilihan terbaik hanya di Fruits Paradise. Kesehatan Anda adalah prioritas kami.</p>
+                        <button onclick="document.getElementById('koleksi').scrollIntoView()" class="bg-white text-[#8d6e63] px-8 py-4 rounded-xl text-xs font-bold uppercase tracking-widest hover:bg-[#faedcd] transition-colors shadow-lg">
+                            Lihat Promo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Koleksi Produk -->
+    <section id="koleksi" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                <div class="max-w-xl">
+                    <h2 class="text-4xl font-serif font-bold text-gray-900 mb-4 italic">Koleksi Butik Musim Ini</h2>
+                    <p class="text-gray-400 text-sm">Hanya buah dengan tingkat kematangan sempurna yang kami masukkan ke dalam daftar ini.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Produk 1 -->
+                <div class="hover-lift bg-[#fdfaf5] p-8 rounded-[2.5rem] border border-gray-50">
+                    <div class="h-48 flex items-center justify-center text-7xl bg-white rounded-3xl mb-8 shadow-inner">🍎</div>
+                    <h3 class="text-xl font-bold mb-1 text-gray-800">Apel Fuji Premium</h3>
+                    <p class="text-xs text-gray-400 mb-6 italic">Renyah & Manis Alami</p>
+                    <div class="flex justify-between items-center">
+                        <span class="font-serif font-bold text-xl">Rp 35.000</span>
+                        <button onclick="addToCart('Apel Fuji', 35000, '🍎')" class="w-12 h-12 bg-gray-900 text-white rounded-xl hover:bg-[#8d6e63] transition shadow-lg">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Produk 2 -->
+                <div class="hover-lift bg-[#fdfaf5] p-8 rounded-[2.5rem] border border-gray-50">
+                    <div class="h-48 flex items-center justify-center text-7xl bg-white rounded-3xl mb-8 shadow-inner">🥭</div>
+                    <h3 class="text-xl font-bold mb-1 text-gray-800">Mangga Gincu</h3>
+                    <p class="text-xs text-gray-400 mb-6 italic">Aroma Eksotis Mewah</p>
+                    <div class="flex justify-between items-center">
+                        <span class="font-serif font-bold text-xl">Rp 28.000</span>
+                        <button onclick="addToCart('Mangga Gincu', 28000, '🥭')" class="w-12 h-12 bg-gray-900 text-white rounded-xl hover:bg-[#8d6e63] transition shadow-lg">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Produk 3 -->
+                <div class="hover-lift bg-[#fdfaf5] p-8 rounded-[2.5rem] border border-gray-50">
+                    <div class="h-48 flex items-center justify-center text-7xl bg-white rounded-3xl mb-8 shadow-inner">🍓</div>
+                    <h3 class="text-xl font-bold mb-1 text-gray-800">Strawberry Sweet</h3>
+                    <p class="text-xs text-gray-400 mb-6 italic">Segar & Kaya Vitamin</p>
+                    <div class="flex justify-between items-center">
+                        <span class="font-serif font-bold text-xl">Rp 45.000</span>
+                        <button onclick="addToCart('Strawberry', 45000, '🍓')" class="w-12 h-12 bg-gray-900 text-white rounded-xl hover:bg-[#8d6e63] transition shadow-lg">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Produk 4 -->
+                <div class="hover-lift bg-[#fdfaf5] p-8 rounded-[2.5rem] border border-gray-50">
+                    <div class="h-48 flex items-center justify-center text-7xl bg-white rounded-3xl mb-8 shadow-inner">🥑</div>
+                    <h3 class="text-xl font-bold mb-1 text-gray-800">Alpukat Mentega</h3>
+                    <p class="text-xs text-gray-400 mb-6 italic">Daging Tebal & Gurih</p>
+                    <div class="flex justify-between items-center">
+                        <span class="font-serif font-bold text-xl">Rp 32.000</span>
+                        <button onclick="addToCart('Alpukat', 32000, '🥑')" class="w-12 h-12 bg-gray-900 text-white rounded-xl hover:bg-[#8d6e63] transition shadow-lg">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section id="testimoni" class="py-24 bg-[#fdfaf5] relative overflow-hidden">
+        <div class="container mx-auto px-6 text-center mb-16">
+            <h2 class="text-4xl font-serif font-bold text-gray-900 mb-2">Kata Pecinta Buah</h2>
+            <div class="w-12 h-1 bg-[#d4a373] mx-auto rounded-full"></div>
+        </div>
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="testi-card">
+                <p class="text-gray-700 text-sm leading-relaxed mb-6 font-medium italic">"Kesegaran buahnya nggak ada lawan. Langsung jatuh cinta sama Mangga Gincu-nya!"</p>
+                <h4 class="font-bold text-gray-900 text-xs">Siska Amelia</h4>
+            </div>
+            <div class="testi-card border-2 border-[#d4a373]/20">
+                <p class="text-gray-700 text-sm leading-relaxed mb-6 font-medium italic">"Alpukat menteganya juara! Daging tebal, kuning, dan mulus banget. Langganan tetap!"</p>
+                <h4 class="font-bold text-gray-900 text-xs">Bagas Pratama</h4>
+            </div>
+            <div class="testi-card">
+                <p class="text-gray-700 text-sm leading-relaxed mb-6 font-medium italic">"Pengiriman super aman, buah sampai dalam kondisi dingin & segar."</p>
+                <h4 class="font-bold text-gray-900 text-xs">Larasati</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white pt-24 pb-12 border-t border-gray-50">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-[9px] text-gray-300 font-bold uppercase tracking-[0.5em]">
+                &copy; 2024 Fruits Paradise by Natasya Novita.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        let cart = [];
+
+        window.toggleCart = function() {
+            const sidebar = document.getElementById('cartSidebar');
+            if (sidebar) sidebar.classList.toggle('cart-hidden');
+        };
+
+        window.addToCart = function(name, price, icon) {
+            const existing = cart.find(i => i.name === name);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ name, price, icon, qty: 1 });
+            }
+            updateCart();
+            const sidebar = document.getElementById('cartSidebar');
+            if (sidebar && sidebar.classList.contains('cart-hidden')) toggleCart();
+        };
+
+        window.changeQty = function(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            updateCart();
+        };
+
+        function updateCart() {
+            const cartContent = document.getElementById('cartContent');
+            const badge = document.getElementById('badge');
+            const totalDisplay = document.getElementById('totalDisplay');
+            
+            if (!cartContent || !badge || !totalDisplay) return;
+
+            cartContent.innerHTML = '';
+            let total = 0;
+            let count = 0;
+
+            if (cart.length === 0) {
+                cartContent.innerHTML = `<p class="text-center text-gray-400 py-10">Keranjang kosong</p>`;
+            } else {
+                cart.forEach((item, index) => {
+                    total += item.price * item.qty;
+                    count += item.qty;
+                    const div = document.createElement('div');
+                    div.className = "flex items-center justify-between bg-gray-50 p-4 rounded-2xl mb-4";
+                    div.innerHTML = `
+                        <div class="flex items-center gap-4">
+                            <span>${item.icon}</span>
+                            <div>
+                                <h4 class="font-bold text-sm">${item.name}</h4>
+                                <p class="text-xs text-gray-400">Rp ${(item.price * item.qty).toLocaleString()}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button onclick="changeQty(${index}, -1)"><i class="fas fa-minus-circle"></i></button>
+                            <span class="font-bold text-sm">${item.qty}</span>
+                            <button onclick="changeQty(${index}, 1)"><i class="fas fa-plus-circle"></i></button>
+                        </div>
+                    `;
+                    cartContent.appendChild(div);
+                });
+            }
+            badge.innerText = count;
+            totalDisplay.innerText = `Rp ${total.toLocaleString()}`;
+        }
+
+        window.checkout = function() {
+            if (cart.length === 0) return;
+            let message = "*Halo Kak Natasya, saya mau pesan buah:*%0A";
+            cart.forEach(item => {
+                message += `• ${item.name} (${item.qty}x)%0A`;
+            });
+            window.open(`https://wa.me/6283184133248?text=${message}`, '_blank');
+        };
+
+        window.onload = function() { updateCart(); };
+    </script>
+</body>
+</html>
