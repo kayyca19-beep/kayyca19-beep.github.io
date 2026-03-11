@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Natasya Novita Sari</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #fff9fb;
+        }
+
+        .pink-gradient-bg {
+            background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+        }
+
+        .text-pink-main {
+            color: #db2777;
+        }
+
+        .bg-pink-main {
+            background-color: #db2777;
+        }
+
+        /* Foto Profil Bulat Sempurna & Stabil */
+        .profile-container {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            border: 8px solid white;
+            box-shadow: 0 10px 25px rgba(219, 39, 119, 0.2);
+            overflow: hidden;
+            background-color: #fce7f3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(251, 207, 232, 0.5);
+            border-radius: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #fbcfe8;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 12px;
+            width: 18px;
+            height: 18px;
+            background: #db2777;
+            border: 4px solid #fff;
+            border-radius: 50%;
+            z-index: 10;
+        }
+
+        .skill-badge {
+            background-color: white;
+            border: 1px solid #fbcfe8;
+            padding: 0.75rem 1.5rem;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: #db2777;
+            transition: all 0.3s ease;
+        }
+
+        .skill-badge:hover {
+            background-color: #db2777;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        @media (min-width: 768px) {
+            .profile-container {
+                width: 350px;
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-sm border-b border-pink-100">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <span class="text-xl font-bold text-pink-600 tracking-tight">NATASYA.</span>
+            <div class="hidden md:flex space-x-8 font-semibold text-sm uppercase tracking-wider">
+                <a href="#home" class="hover:text-pink-600 transition">Beranda</a>
+                <a href="#skills" class="hover:text-pink-600 transition">Keahlian</a>
+                <a href="#education" class="hover:text-pink-600 transition">Pendidikan</a>
+                <a href="#contact" class="hover:text-pink-600 transition">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center pt-20 px-6">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div class="order-2 md:order-1 text-center md:text-left">
+                <h2 class="text-pink-500 font-bold tracking-widest uppercase text-sm mb-3">Selamat Datang</h2>
+                <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 mb-6 leading-tight">
+                    Natasya <br><span class="text-pink-600">Novita Sari</span>
+                </h1>
+                <p class="text-lg text-gray-600 mb-8 max-w-lg mx-auto md:mx-0">
+                    Siswa SMK Al Irsyad Al Islamiyyah Haurgeulis. Saya memiliki keahlian dalam bidang akuntansi dan administrasi, serta berdedikasi untuk terus berkembang.
+                </p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                    <a href="https://wa.me/6283184133248" target="_blank" class="bg-pink-main hover:bg-pink-700 text-white px-8 py-3 rounded-full font-bold shadow-lg transition flex items-center gap-2">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a href="https://instagram.com/natasyanvtaaa" target="_blank" class="border-2 border-pink-500 text-pink-500 hover:bg-pink-50 px-8 py-3 rounded-full font-bold transition flex items-center gap-2">
+                        <i class="fab fa-instagram"></i> Instagram
+                    </a>
+                </div>
+            </div>
+            
+            <div class="order-1 md:order-2">
+                <div class="profile-container">
+                    <img 
+                        src="https://simangu.smksalirsyad-hgl.sch.id/apimangu/uploads/siswa/232410034/1773109009_34e8b070.jpeg" 
+                        alt="Profil Natasya Novita Sari" 
+                        class="profile-img"
+                    >
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Keahlian Saya</h2>
+            <div class="w-16 h-1 bg-pink-500 mx-auto mb-12 rounded-full"></div>
+            
+            <div class="flex flex-wrap justify-center gap-4">
+                <div class="skill-badge shadow-sm">
+                    <i class="fas fa-calculator text-pink-500"></i>
+                    <span>MYOB Accounting</span>
+                </div>
+                <div class="skill-badge shadow-sm">
+                    <i class="fas fa-file-excel text-green-500"></i>
+                    <span>Microsoft Excel</span>
+                </div>
+                <div class="skill-badge shadow-sm">
+                    <i class="fas fa-file-word text-blue-500"></i>
+                    <span>Microsoft Word</span>
+                </div>
+                <div class="skill-badge shadow-sm">
+                    <i class="fas fa-user-check text-orange-500"></i>
+                    <span>Administrasi</span>
+                </div>
+                <div class="skill-badge shadow-sm">
+                    <i class="fas fa-comments text-purple-500"></i>
+                    <span>Komunikasi</span>
+                </div>
+                <div class="skill-badge shadow-sm">
+                    <i class="fas fa-users text-pink-500"></i>
+                    <span>Kerja Tim</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-24 pink-gradient-bg">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-800">Riwayat Pendidikan</h2>
+                <div class="w-16 h-1 bg-pink-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+            
+            <div class="relative">
+                <div class="timeline-line"></div>
+                
+                <!-- SMK -->
+                <div class="mb-12 pl-12 relative">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card p-6">
+                        <span class="text-xs font-bold text-pink-600 bg-pink-100 px-3 py-1 rounded-full">2023 - 2026</span>
+                        <h3 class="text-xl font-bold text-gray-800 mt-3">SMK Al Irsyad Al Islamiyyah Haurgeulis</h3>
+                        <p class="text-gray-600 mt-2">Menempuh pendidikan kejuruan dengan dedikasi tinggi untuk mempersiapkan karir profesional.</p>
+                    </div>
+                </div>
+
+                <!-- MTS -->
+                <div class="mb-12 pl-12 relative">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card p-6">
+                        <span class="text-xs font-bold text-pink-600 bg-pink-100 px-3 py-1 rounded-full">2020 - 2023</span>
+                        <h3 class="text-xl font-bold text-gray-800 mt-3">MTs NU Haurgeulis 1</h3>
+                        <p class="text-gray-600 mt-2">Menyelesaikan pendidikan menengah pertama dengan fokus pada pengembangan karakter.</p>
+                    </div>
+                </div>
+
+                <!-- MI -->
+                <div class="pl-12 relative">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card p-6">
+                        <span class="text-xs font-bold text-pink-600 bg-pink-100 px-3 py-1 rounded-full">2014 - 2020</span>
+                        <h3 class="text-xl font-bold text-gray-800 mt-3">MI Al Irsyad Jatimulya 1</h3>
+                        <p class="text-gray-600 mt-2">Masa pendidikan dasar yang membentuk kedisiplinan dan semangat belajar awal.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-12 text-gray-800">Mari Terhubung</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                
+                <a href="https://wa.me/6283184133248" target="_blank" class="p-8 border-2 border-pink-50 rounded-3xl hover:border-pink-200 transition bg-pink-50/30 group">
+                    <div class="w-16 h-16 bg-green-500 text-white rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4 group-hover:scale-110 transition">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800">WhatsApp</h3>
+                    <p class="text-gray-500 mt-1 font-medium">0831-8413-3248</p>
+                </a>
+
+                <a href="https://instagram.com/natasyanvtaaa" target="_blank" class="p-8 border-2 border-pink-50 rounded-3xl hover:border-pink-200 transition bg-pink-50/30 group">
+                    <div class="w-16 h-16 bg-gradient-to-tr from-yellow-400 via-red-500 to-purple-600 text-white rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4 group-hover:scale-110 transition">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800">Instagram</h3>
+                    <p class="text-gray-500 mt-1 font-medium">@natasyanvtaaa</p>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-pink-100 text-center bg-pink-50/20">
+        <p class="font-bold text-pink-600 mb-1 italic">Natasya Novita Sari</p>
+        <p class="text-gray-400 text-xs tracking-widest uppercase font-semibold">© 2026 Portofolio Digital</p>
+    </footer>
+
+</body>
+</html>
